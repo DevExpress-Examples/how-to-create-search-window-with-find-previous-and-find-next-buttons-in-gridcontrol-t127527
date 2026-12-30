@@ -6,7 +6,7 @@ Namespace DevExpress.Example01
 
         Public Property Company As String
 
-        Public Property SartDate As Date
+        Public Property StartDate As Date
 
         Public Property IsCompleted As Boolean
     End Class

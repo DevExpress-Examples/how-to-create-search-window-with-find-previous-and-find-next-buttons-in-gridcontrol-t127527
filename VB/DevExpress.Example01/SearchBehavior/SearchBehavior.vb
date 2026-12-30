@@ -11,6 +11,10 @@ Namespace DevExpress.Example01.SearchBehavior
 
         Protected _SearchWindow As SearchWindow
 
+        Private searchKeyBinding As KeyBinding
+
+        Private hideSearchKeyBinding As KeyBinding
+
 #Region "Commands"
 #Region "SearchCommand"
         Protected _Search As DelegateCommand
@@ -28,7 +32,7 @@ Namespace DevExpress.Example01.SearchBehavior
         Protected Sub SearchExecute()
             If _SearchWindow Is Nothing Then
                 _SearchWindow = New SearchWindow(AssociatedObject)
-                _SearchWindow.Owner = Application.Current.MainWindow
+                _SearchWindow.Owner = Window.GetWindow(AssociatedObject)
             End If
 
             _SearchWindow.Show()
@@ -58,8 +62,21 @@ Namespace DevExpress.Example01.SearchBehavior
 #End Region  ' Commands
         Protected Overrides Sub OnAttached()
             MyBase.OnAttached()
-            AssociatedObject.InputBindings.Add(New KeyBinding(Search, New KeyGesture(Key.F, ModifierKeys.Control)))
-            AssociatedObject.InputBindings.Add(New KeyBinding(HideSearch, New KeyGesture(Key.Escape)))
+            searchKeyBinding = New KeyBinding(Search, New KeyGesture(Key.F, ModifierKeys.Control))
+            hideSearchKeyBinding = New KeyBinding(HideSearch, New KeyGesture(Key.Escape))
+            AssociatedObject.InputBindings.Add(searchKeyBinding)
+            AssociatedObject.InputBindings.Add(hideSearchKeyBinding)
+        End Sub
+
+        Protected Overrides Sub OnDetaching()
+            AssociatedObject.InputBindings.Remove(searchKeyBinding)
+            AssociatedObject.InputBindings.Remove(hideSearchKeyBinding)
+            If _SearchWindow IsNot Nothing Then
+                _SearchWindow.ForceClose()
+                _SearchWindow = Nothing
+            End If
+
+            MyBase.OnDetaching()
         End Sub
     End Class
 End Namespace

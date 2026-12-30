@@ -33,7 +33,7 @@
         <Button Content="Previous" Command="{Binding Previous}" Grid.Column="2" />
         <Button Content="Next" Command="{Binding Next}" Grid.Column="3" Margin="3,0,15,0"/>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.ColumnSpan="4" Grid.Row="1" Margin="15,0">
-            <TextBlock Text="Total entires:" Margin="10,0"/>
+            <TextBlock Text="Total entries:" Margin="10,0"/>
             <TextBlock Text="{Binding TotalEntries}" Width="100"/>
         </StackPanel>
     </Grid>

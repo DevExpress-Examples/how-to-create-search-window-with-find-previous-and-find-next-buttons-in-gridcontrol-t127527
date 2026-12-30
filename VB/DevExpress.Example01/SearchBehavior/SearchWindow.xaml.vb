@@ -198,6 +198,10 @@ Namespace DevExpress.Example01.SearchBehavior
             Dim rowHandles As List(Of Integer) = GetDataRowHandles()
             For Each rowHandle In rowHandles
                 For Each col In _Grid.Columns
+                    If Not col.Visible Then
+                        Continue For
+                    End If
+
                     Dim cellText = _Grid.GetCellDisplayText(rowHandle, col).ToLower()
                     If cellText.Contains(searchText) Then
                         _FoundCells.Add(New CellNode(rowHandle, col))
@@ -250,8 +254,26 @@ Namespace DevExpress.Example01.SearchBehavior
         End Function
 
         Protected Sub SearchWindowClosing(ByVal sender As Object, ByVal e As CancelEventArgs)
+            If forceCloseField Then
+                Return
+            End If
+
             CloseCommand.Execute(Nothing)
             e.Cancel = True
+        End Sub
+
+        Private forceCloseField As Boolean
+
+        Public Sub ForceClose()
+            forceCloseField = True
+            Close()
+        End Sub
+
+        Protected Overrides Sub OnClosed(ByVal e As EventArgs)
+            ' ThemeManager.ThemeChanged is a static event. Unsubscribe from it to avoid a memory leak.
+            RemoveHandler ThemeManager.ThemeChanged, AddressOf ThemeChanged
+            RemoveHandler _Grid.FilterChanged, AddressOf GridFilterChanged
+            MyBase.OnClosed(e)
         End Sub
 
         Protected Sub WindowActivated(ByVal sender As Object, ByVal args As EventArgs)
