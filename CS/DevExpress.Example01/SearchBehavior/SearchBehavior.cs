@@ -9,6 +9,8 @@ namespace DevExpress.Example01.SearchBehavior {
     public class SearchBehavior : Behavior<GridControl> {
 
         protected SearchWindow _SearchWindow;
+        KeyBinding searchKeyBinding;
+        KeyBinding hideSearchKeyBinding;
 
         #region Commands
 
@@ -29,7 +31,7 @@ namespace DevExpress.Example01.SearchBehavior {
         protected void SearchExecute() {
             if(this._SearchWindow == null) {
                 this._SearchWindow = new SearchWindow(this.AssociatedObject);
-                this._SearchWindow.Owner = Application.Current.MainWindow;
+                this._SearchWindow.Owner = Window.GetWindow(this.AssociatedObject);
 
             }
 
@@ -64,8 +66,20 @@ namespace DevExpress.Example01.SearchBehavior {
 
         protected override void OnAttached() {
             base.OnAttached();
-            this.AssociatedObject.InputBindings.Add(new KeyBinding(this.Search, new KeyGesture(Key.F, ModifierKeys.Control)));
-            this.AssociatedObject.InputBindings.Add(new KeyBinding(this.HideSearch, new KeyGesture(Key.Escape)));
+            this.searchKeyBinding = new KeyBinding(this.Search, new KeyGesture(Key.F, ModifierKeys.Control));
+            this.hideSearchKeyBinding = new KeyBinding(this.HideSearch, new KeyGesture(Key.Escape));
+            this.AssociatedObject.InputBindings.Add(this.searchKeyBinding);
+            this.AssociatedObject.InputBindings.Add(this.hideSearchKeyBinding);
+        }
+
+        protected override void OnDetaching() {
+            this.AssociatedObject.InputBindings.Remove(this.searchKeyBinding);
+            this.AssociatedObject.InputBindings.Remove(this.hideSearchKeyBinding);
+            if(this._SearchWindow != null) {
+                this._SearchWindow.ForceClose();
+                this._SearchWindow = null;
+            }
+            base.OnDetaching();
         }
 
     }

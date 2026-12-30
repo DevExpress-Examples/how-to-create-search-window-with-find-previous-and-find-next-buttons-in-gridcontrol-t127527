@@ -207,6 +207,7 @@ namespace DevExpress.Example01.SearchBehavior {
             List<int> rowHandles = this.GetDataRowHandles();
             foreach(var rowHandle in rowHandles) {
                 foreach(var col in this._Grid.Columns) {
+                    if(!col.Visible) { continue; }
                     var cellText = this._Grid.GetCellDisplayText(rowHandle, col).ToLower();
                     if(cellText.Contains(searchText)) {
                         this._FoundCells.Add(new CellNode(rowHandle, col));
@@ -254,8 +255,22 @@ namespace DevExpress.Example01.SearchBehavior {
         }
 
         protected void SearchWindowClosing(object sender, CancelEventArgs e) {
+            if(this.forceClose) { return; }
             this.CloseCommand.Execute(null);
             e.Cancel = true;
+        }
+
+        bool forceClose;
+        public void ForceClose() {
+            this.forceClose = true;
+            this.Close();
+        }
+
+        protected override void OnClosed(EventArgs e) {
+            // ThemeManager.ThemeChanged is a static event. Unsubscribe from it to avoid a memory leak.
+            ThemeManager.ThemeChanged -= ThemeChanged;
+            this._Grid.FilterChanged -= GridFilterChanged;
+            base.OnClosed(e);
         }
 
         protected void WindowActivated(object sender, EventArgs args) {

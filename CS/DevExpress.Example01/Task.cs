@@ -10,7 +10,7 @@ namespace DevExpress.Example01 {
 
         public string Company { get; set; }
 
-        public DateTime SartDate { get; set; }
+        public DateTime StartDate { get; set; }
 
         public bool IsCompleted { get; set; }
     }

@@ -24,6 +24,7 @@ This example creates a Search window for the WPF GridControl. The Search window 
 
 ## Documentation
 
+* [ShowSearchPanelNavigationButtons](https://docs.devexpress.com/WPF/DevExpress.Xpf.Grid.DataViewBase.ShowSearchPanelNavigationButtons) - displays the Next and Previous buttons in the built-in Search Panel. Use this option if you do not need a separate search window.
 * [Search Panel - WPF Data Grid](https://docs.devexpress.com/WPF/11402/controls-and-libraries/data-grid/filtering-and-searching/search)
 <!-- feedback -->
 ## Does This Example Address Your Development Requirements/Objectives?
